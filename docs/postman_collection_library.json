@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "Library System API - Project 2",
+    "description": "Postman collection for the Library System REST API. Covers Authors, Books, Members, and Borrow/Return relationship endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authors",
+      "item": [
+        {
+          "name": "Get All Authors",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/authors",
+            "description": "Returns a list of all authors with their books."
+          }
+        },
+        {
+          "name": "Get Author by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/authors/1",
+            "description": "Returns a single author by ID with their books. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Create Author",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/authors",
+            "description": "Creates a new author. Requires name and country. Returns 201 on success, 400 if fields are missing.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"J.K. Rowling\",\n  \"country\": \"United Kingdom\",\n  \"birthYear\": 1965\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Author",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/authors/1",
+            "description": "Updates an existing author by ID. Returns 404 if not found.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"J.K. Rowling\",\n  \"country\": \"United Kingdom\",\n  \"birthYear\": 1965\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Author",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/authors/1",
+            "description": "Deletes an author by ID. Returns 404 if not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Books",
+      "item": [
+        {
+          "name": "Get All Books",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/books",
+            "description": "Returns all books with their associated Author."
+          }
+        },
+        {
+          "name": "Get Book by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/books/1",
+            "description": "Returns a single book by ID with its Author. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Get Book Borrowers",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/books/1/borrowers",
+            "description": "Returns all members who borrowed this book. Returns 404 if book not found."
+          }
+        },
+        {
+          "name": "Create Book",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/books",
+            "description": "Creates a new book. Requires title, isbn, and AuthorId. Returns 201 on success, 400 if fields are missing.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Harry Potter and the Philosopher's Stone\",\n  \"isbn\": \"9780747532699\",\n  \"publishedYear\": 1997,\n  \"quantity\": 5,\n  \"AuthorId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Book",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/books/1",
+            "description": "Updates a book by ID. Returns 404 if not found.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Harry Potter and the Philosopher's Stone\",\n  \"isbn\": \"9780747532699\",\n  \"publishedYear\": 1997,\n  \"quantity\": 10,\n  \"AuthorId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Book",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/books/1",
+            "description": "Deletes a book by ID. Returns 404 if not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Members",
+      "item": [
+        {
+          "name": "Get All Members",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/members",
+            "description": "Returns all library members with their borrowed books."
+          }
+        },
+        {
+          "name": "Get Member by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/members/1",
+            "description": "Returns a single member by ID with their borrowed books. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Get Member Borrowed Books",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/members/1/borrowed-books",
+            "description": "Returns all books currently borrowed by this member. Returns 404 if member not found."
+          }
+        },
+        {
+          "name": "Create Member",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/members",
+            "description": "Creates a new library member. Requires name and email. Returns 201 on success, 400 if fields are missing.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Santos\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"09171234567\",\n  \"address\": \"123 Main St, Baguio City\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Update Member",
+          "request": {
+            "method": "PUT",
+            "url": "http://localhost:3000/api/members/1",
+            "description": "Updates a member by ID. Returns 404 if not found.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Santos\",\n  \"email\": \"alice.updated@example.com\",\n  \"phone\": \"09179999999\",\n  \"address\": \"456 New St, Baguio City\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Member",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/members/1",
+            "description": "Deletes a member by ID. Returns 404 if not found."
+          }
+        },
+        {
+          "name": "Borrow a Book",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/members/1/borrow/1",
+            "description": "Member (ID 1) borrows Book (ID 1). Both IDs are in the URL. Returns 400 if book quantity is 0, 404 if member or book not found."
+          }
+        },
+        {
+          "name": "Return a Book",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:3000/api/members/1/return/1",
+            "description": "Member (ID 1) returns Book (ID 1). Both IDs are in the URL. Returns 404 if member or book not found."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Error Cases",
+      "item": [
+        {
+          "name": "404 - Unknown Route",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/nonexistent",
+            "description": "Tests the catch-all 404 handler for undefined routes."
+          }
+        },
+        {
+          "name": "400 - Create Author Missing Fields",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/authors",
+            "description": "Tests validation: should return 400 with 'Name and country are required'.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"birthYear\": 1965\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - Create Book Missing Fields",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/books",
+            "description": "Tests validation: should return 400 with 'Title, ISBN, and Author ID are required'.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"publishedYear\": 1997\n}"
+            }
+          }
+        },
+        {
+          "name": "400 - Create Member Missing Fields",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/api/members",
+            "description": "Tests validation: should return 400 with 'Name and email are required'.",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"09170000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "404 - Get Non-Existent Author",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/authors/99999",
+            "description": "Tests 404 response when an author ID does not exist."
+          }
+        },
+        {
+          "name": "404 - Get Non-Existent Book",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/books/99999",
+            "description": "Tests 404 response when a book ID does not exist."
+          }
+        },
+        {
+          "name": "404 - Get Non-Existent Member",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/api/members/99999",
+            "description": "Tests 404 response when a member ID does not exist."
+          }
+        }
+      ]
+    }
+  ]
+}
